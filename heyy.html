@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Elias ❤️</title>
+
+<style>
+:root{
+    --wine:#5e0000;
+    --red:#ff3e3e;
+    --glass:rgba(255,255,255,.12);
+}
+
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:radial-gradient(circle,#900000 0%,#1a0000 100%);
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.hearts-bg{position:fixed;inset:0;pointer-events:none;}
+
+.container{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    padding:3rem;
+    border-radius:32px;
+    max-width:600px;
+    width:92%;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 0 50px rgba(255,62,62,.3);
+    z-index:2;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.container::-webkit-scrollbar { width: 6px; }
+.container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+.page{display:none;}
+.active{display:block;animation:fade .7s ease;}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(15px);}
+    to{opacity:1;transform:none;}
+}
+
+h1{ font-size: 2.5rem; color:#ffdada; margin-bottom: 10px; }
+h2{ font-size: 1.8rem; color:#ffdada; }
+p{ line-height:1.6; font-size: 1.1rem; }
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top: 20px;
+}
+
+button{
+    padding:14px 28px;
+    border-radius:50px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+.btn-yes{
+    background:var(--red);
+    color:white;
+    box-shadow:0 0 20px rgba(255,62,62,.6);
+}
+
+.btn-no{ background:#444; color:#ccc; }
+
+.gift-grid{ display:grid; gap:15px; margin-top: 20px; }
+
+.gift-card{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:18px;
+    cursor:pointer;
+    font-size:1.15rem;
+    transition:.25s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.gift-card:hover{
+    transform:scale(1.03);
+    background:rgba(255,255,255,.18);
+    box-shadow:0 0 15px rgba(255,62,62,.4);
+}
+
+.photo-album-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding-right: 8px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.photo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid rgba(255,255,255,0.2);
+    aspect-ratio: 1;
+    background: rgba(0,0,0,0.3);
+}
+
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    font-size: 0.85rem;
+    padding: 10px 5px;
+    text-align: center;
+}
+
+.playlist-wrapper {
+    background: white;
+    padding: 10px;
+    border-radius: 20px;
+    margin-top: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.note-display {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.btn-download { background: #2ecc71; color: white; margin-bottom: 10px; }
+
+.jar{
+    width:180px;
+    height:230px;
+    margin:0 auto 20px;
+    border-radius:20px 20px 30px 30px;
+    background:rgba(255,255,255,.15);
+    border:2px solid rgba(255,255,255,.35);
+    position:relative;
+    box-shadow:inset 0 0 25px rgba(255,255,255,.15);
+}
+
+.jar-heart{ position:absolute; font-size:22px; animation:float 4s infinite ease-in-out; }
+@keyframes float{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+
+.back-btn{ background:none; border:1px solid white; color:white; opacity:.75; margin-top:10px; }
+
+.confetti{ position:fixed; top:-10px; width:10px; height:10px; animation:fall 3s linear forwards; z-index: 999; }
+@keyframes fall{ to{transform:translateY(110vh) rotate(360deg);opacity:0;} }
+</style>
+</head>
+
+<body>
+
+<div class="hearts-bg" id="hearts"></div>
+
+<div class="container">
+
+    <section id="page1" class="page active">
+        <h1>Hi Elias ❤️</h1>
+        <p>I made this for you.<br>Ready to see?<br>Come on add a smile on your face (:</p>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="yesAction()">YES!</button>
+            <button id="no-btn" class="btn-no" onmouseover="moveButton()">NO</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <h2>Pick a mood changer 🎁</h2>
+        <div class="gift-grid">
+            <div class="gift-card" onclick="giftAction('page-jar')">💌 Jar of Love</div>
+            <div class="gift-card" onclick="giftAction('page-memories')">📸 Our Memories</div>
+            <div class="gift-card" onclick="giftAction('page-song')">🎵 Thinking Of You</div>
+            <div class="gift-card" onclick="giftAction('page-msg')">📝 Special Note</div>
+        </div>
+    </section>
+
+    <section id="page-jar" class="page">
+        <h2>Open When You Need Love 💖</h2>
+        <div class="jar">
+            <span class="jar-heart" style="top:60%;left:25%">❤️</span>
+            <span class="jar-heart" style="top:40%;left:50%">💗</span>
+            <span class="jar-heart" style="top:70%;left:45%">💖</span>
+        </div>
+        <div id="noteBox"></div>
+        <button class="btn-yes" onclick="openNote()">Open a Note 💌</button>
+        <button class="back-btn" onclick="showPage('page2')">← Back</button>
+    </section>
+
+    <section id="page-memories" class="page">
+        <h2>Our Moments ✨</h2>
+        <div class="photo-album-wrapper">
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="e.jpg" alt="1st Date">
+                    <div class="caption">1st Date</div>
+                </div>
+                <div class="photo-card">
+                    <img src="s.jpg" alt="1st Time">
+                    <div class="caption">1st Time</div>
+                </div>
+                <div class="photo-card">
+                    <img src="l.jpg" alt="Last Time">
+                    <div class="caption">Last Time</div>
+                </div>
+                <div class="photo-card">
+                    <img src="i.png" alt="Happiest">
+                    <div class="caption">Happiest</div>
+                </div>
+                <div class="photo-card">
+                    <img src="i.jpg" alt="Just Because">
+                    <div class="caption">Just Because</div>
+                </div>
+                <div class="photo-card">
+                    <img src="e..jpg" alt="Smiling">
+                    <div class="caption">( : )</div>
+                </div>
+            </div>
+        </div>
+
+        <h3>To Cheer you up 🎵</h3>
+        <div class="playlist-wrapper">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/5nFOLrLW5e7IsGOxV9QSu6?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+        <button class="back-btn" onclick="showPage('page2')">← Back</button>
+    </section>
+
+    <section id="page-song" class="page">
+        <h2>Reminds me of you🔊</h2>
+        <div style="position: relative;padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 15px;">
+            <iframe style="position:absolute;top: 0;left: 0;" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/BODG5fg0KRo" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <button class="back-btn" onclick="showPage('page2')">← Back</button>
+    </section>
+
+    <section id="page-msg" class="page">
+        <h2>To My Everything…</h2>
+        <div class="note-display" id="fullNote">
+            <i>
+                I'm sorry, my love. You are my safest place and my favorite person and I feel horrible that i don't know what to say to help you in your situation. I might not know what to say but I know for a fact you'll figure something out.
+                <br><br>
+                You asked me to help you abstain from vape—I don't think using it right now will help, it just makes you okay for a while but it doesn't make it go away. And I don't want to sound like a mom but its kinda killing you slowly. But hey, if it's okay for you, you do you, just don't over do it.
+                <br><br>
+                Its weird that the song that reminds me of you is a heartbreak song but you loved it so much and you were always playing it when we talked. Instead of it being a painful song, it reminds me of all the times we talked—you were always joyful and happy despite stuff going on.
+                <br><br>
+                Soo I even forgot my point (😂) but all I'm trying to say is everythings gonna work out and I'm always here.
+                <br><br>
+                <strong>Oh, I Still And Will Always Love You💖</strong>
+            </i>
+        </div>
+        <button class="btn-download" onclick="downloadNote()">Save This Note 💾</button><br>
+        <button class="back-btn" onclick="showPage('page2')">← Back</button>
+    </section>
+
+</div>
+
+<script>
+const notes=["You make the world feel softer.", "Your smile is my favorite thing.", "You are loved more than you know.", "Being with you feels like home.", "I choose you, always.", "You make my heart feel safe.", "I'll always be your home.", "Lifes not always that bad.", "Theres always a bright side."];
+let noteIndex=0;
+
+function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector('.container').scrollTop = 0;
+}
+
+function yesAction(){ confetti(); showPage('page2'); }
+function giftAction(p){ confetti(); showPage(p); }
+
+function openNote(){
+    const box=document.getElementById('noteBox');
+    box.innerHTML=`<div class="note" style="background:rgba(0,0,0,0.4); padding:15px; border-radius:12px; margin-bottom:10px;">"${notes[noteIndex]}"</div>`;
+    noteIndex=(noteIndex+1)%notes.length;
+}
+
+function moveButton(){
+    const btn=document.getElementById('no-btn');
+    btn.style.position='fixed';
+    btn.style.left=Math.random()*(window.innerWidth-100)+'px';
+    btn.style.top=Math.random()*(window.innerHeight-50)+'px';
+}
+
+function confetti(){
+    for(let i=0;i<35;i++){
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3500);
+    }
+}
+
+function downloadNote() {
+    const text = document.getElementById('fullNote').innerText;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const anchor = document.createElement('a');
+    anchor.download = 'Note_From_Me.txt';
+    anchor.href = window.URL.createObjectURL(blob);
+    anchor.click();
+}
+
+setInterval(()=>{
+    const h=document.createElement('div');
+    h.innerText='❤️';
+    h.style.position='fixed';
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='-20px';
+    h.style.opacity=Math.random();
+    h.style.fontSize=(Math.random()*20+15)+'px';
+    h.style.transition='6s linear';
+    h.style.zIndex='1';
+    document.body.appendChild(h);
+    setTimeout(()=>{ h.style.transform='translateY(-110vh)'; h.style.opacity=0; },50);
+    setTimeout(()=>h.remove(),6500);
+},350);
+</script>
+
+</body>
+</html>
